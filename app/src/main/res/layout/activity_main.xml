@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#F1F5FA"
+    android:padding="16dp"
+    tools:context=".MainActivity">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="МЕМОРИНА"
+        android:textColor="#20334D"
+        android:textSize="26sp"
+        android:textStyle="bold"
+        android:gravity="center"
+        android:paddingTop="8dp"
+        android:paddingBottom="12dp" />
+
+    <!-- Кнопка главного меню -->
+    <Button
+        android:id="@+id/playButton"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:text="Играть"
+        android:textAllCaps="false" />
+
+    <!-- Выбор количества карточек -->
+    <LinearLayout
+        android:id="@+id/selectionPanel"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center"
+        android:visibility="gone"
+        android:padding="8dp">
+
+        <Button
+            android:id="@+id/count8"
+            android:layout_width="wrap_content"
+            android:layout_height="44dp"
+            android:minWidth="0dp"
+            android:text="8 карт"
+            android:textAllCaps="false" />
+
+        <Button
+            android:id="@+id/count12"
+            android:layout_width="wrap_content"
+            android:layout_height="44dp"
+            android:layout_marginStart="6dp"
+            android:minWidth="0dp"
+            android:text="12 карт"
+            android:textAllCaps="false" />
+
+        <Button
+            android:id="@+id/count16"
+            android:layout_width="wrap_content"
+            android:layout_height="44dp"
+            android:layout_marginStart="6dp"
+            android:minWidth="0dp"
+            android:text="16 карт"
+            android:textAllCaps="false" />
+    </LinearLayout>
+
+    <!-- Счётчик пар -->
+    <TextView
+        android:id="@+id/pairsText"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Найдено пар: 0 / 6"
+        android:textColor="#52657E"
+        android:textSize="16sp"
+        android:gravity="center"
+        android:padding="4dp"
+        android:visibility="gone" />
+
+    <!-- Сообщение о победе -->
+    <TextView
+        android:id="@+id/statusText"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Победа! Все пары найдены!"
+        android:textColor="#16834A"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        android:gravity="center"
+        android:padding="8dp"
+        android:visibility="gone" />
+
+    <LinearLayout
+        android:id="@+id/gameButtons"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center"
+        android:visibility="gone">
+
+        <Button
+            android:id="@+id/restartButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Restart"
+            android:textAllCaps="false" />
+
+        <Button
+            android:id="@+id/newGameButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:text="Новая игра"
+            android:textAllCaps="false" />
+
+    </LinearLayout>
+    <!-- Игровое поле -->
+    <com.example.memorycanvas.TilesView
+        android:id="@+id/gameView"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:visibility="gone" />
+
+</LinearLayout>
